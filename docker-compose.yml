@@ -1,0 +1,16 @@
+services:
+  justsend:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - ENCRYPTION_KEY=${ENCRYPTION_KEY:-}
+      - DB_FILE_PATH=/app/data/justsend.db
+      - NODE_ENV=production
+    volumes:
+      - justsend-data:/app/data
+
+volumes:
+  justsend-data:
+    driver: local
